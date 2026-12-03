@@ -83,7 +83,7 @@ export function FormaFrame({ children }: { children: ReactNode }) {
             <DropdownMenuContent align="end" className="min-w-60">
               <DropdownMenuItem asChild><Link to="/portal">{t("Ouvrir mon espace")}</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link to="/connexion-client">{t("Espace Client")}</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link to="/provider/dashboard">{t("Espace Prestataire")}</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link to="/connexion-client" search={{ espace: "prestataire" }}>{t("Espace Prestataire")}</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link to="/rejoindre">{t("Rejoindre le réseau FORMA")}</Link></DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -149,6 +149,27 @@ export function FormaFrame({ children }: { children: ReactNode }) {
             >
               <Users className="h-4 w-4 text-accent" />
               {tr("Candidater · Découvrir l’espace partenaire")}
+            </Link>
+            <Link
+              to="/connexion-client"
+              search={{ espace: "prestataire" }}
+              onClick={() => setOpen(false)}
+              className="mt-2 flex items-center gap-2 border-b border-primary-foreground/10 pb-3 text-sm font-medium"
+            >
+              <Users className="h-4 w-4 text-success" />
+              {tr("Connexion prestataire validé")}
+            </Link>
+            <p className="mt-5 text-[10px] font-bold uppercase tracking-wider text-primary-foreground/45">
+              {tr("Direction FORMA — accès restreint")}
+            </p>
+            <Link
+              to="/connexion-client"
+              search={{ espace: "direction" }}
+              onClick={() => setOpen(false)}
+              className="mt-2 flex items-center gap-2 border-b border-primary-foreground/10 pb-3 text-sm font-medium"
+            >
+              <UserRound className="h-4 w-4 text-primary-foreground/70" />
+              {tr("Espace Direction")}
             </Link>
             <div className="mt-5 grid gap-3 text-sm">
               <a href="tel:+243977528234" className="flex items-center gap-2 font-semibold">

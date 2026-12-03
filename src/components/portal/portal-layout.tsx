@@ -137,7 +137,7 @@ export function PortalLayout({
     await query.cancelQueries();
     query.clear();
     await supabase.auth.signOut();
-    await navigate({ to: "/connexion-client", replace: true });
+    await navigate({ to: "/connexion-client", search: environment === "provider" ? { espace: "prestataire" } : environment === "client" ? {} : { espace: "direction" }, replace: true });
   }
   return (
     <div
