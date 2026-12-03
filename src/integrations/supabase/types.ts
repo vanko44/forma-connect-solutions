@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.17"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -36,6 +36,7 @@ export type Database = {
           supervisor: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           client_site: string
@@ -101,6 +102,7 @@ export type Database = {
           status: string
           trade: string
         }
+        ComputedFields: never
         Insert: {
           business_name: string
           created_at?: string
@@ -135,6 +137,7 @@ export type Database = {
           id: string
           record_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -160,6 +163,7 @@ export type Database = {
           storage_path: string
           uploaded_by: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -189,7 +193,7 @@ export type Database = {
       portal_records: {
         Row: {
           amount: number
-          attributes: Json
+          attributes: NonNullable<Json>
           created_at: string
           created_by: string
           due_date: string | null
@@ -207,9 +211,10 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
-          attributes?: Json
+          attributes?: NonNullable<Json>
           created_at?: string
           created_by?: string
           due_date?: string | null
@@ -229,7 +234,7 @@ export type Database = {
         }
         Update: {
           amount?: number
-          attributes?: Json
+          attributes?: NonNullable<Json>
           created_at?: string
           created_by?: string
           due_date?: string | null
@@ -298,6 +303,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: string
@@ -327,6 +333,7 @@ export type Database = {
           id: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string
           company?: string
@@ -363,6 +370,7 @@ export type Database = {
           status: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: string | null
           approved_at?: string | null
@@ -414,6 +422,7 @@ export type Database = {
           summary: string
           supervisor: string
         }
+        ComputedFields: never
         Insert: {
           action_taken?: string
           agent_name: string
@@ -465,6 +474,7 @@ export type Database = {
           status: string
           supervisor: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           day_posts?: number
@@ -497,6 +507,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -529,6 +540,7 @@ export type Database = {
           status: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: never
           approved_at?: never
@@ -567,7 +579,10 @@ export type Database = {
       }
     }
     Functions: {
-      claim_direction_admin: { Args: never; Returns: boolean }
+      claim_direction_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       convert_portal_quote: { Args: { quote_id: string }; Returns: string }
       has_role: {
         Args: {
