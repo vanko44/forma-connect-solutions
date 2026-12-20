@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Forma Digital Launch",
+    "slug": "p43b44eb25cc547038d02a3485307afd2",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p43b44eb25cc547038d02a3485307afd2",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.formadigitallaunch.zfzb4c"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.formadigitallaunch.zfzb4c"
+    }
+  }
+}
