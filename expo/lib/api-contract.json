@@ -1,0 +1,93 @@
+{
+  "apiVersion": 1,
+  "unknownEnumValue": "__unknown__",
+  "operations": [
+    {
+      "name": "createQuoteRequest",
+      "method": "POST",
+      "path": "/api/public/quote-requests",
+      "file": "src/routes/api/public/quote-requests.ts",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "pole": {
+            "type": "string",
+            "enum": [
+              "Sécurité",
+              "Événement",
+              "Photo / Vidéo",
+              "Publicité",
+              "Formation",
+              "Facility Management",
+              "Solution multiservices"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "organization": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "phone": {
+            "type": "string",
+            "minLength": 9,
+            "maxLength": 20
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 255,
+            "format": "email",
+            "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+          },
+          "needs": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 1500
+          },
+          "place": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "desiredDate": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "pole",
+          "name",
+          "phone",
+          "needs",
+          "place"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "received": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "received"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "sources": {
+    "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/integrations/supabase/client.server.ts": "sha256:f864dbdb2bfb0b4ba0e902a5cf7fd04133781082779d5a60652662a00268a43b",
+    "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
+    "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/routes/api/public/quote-requests.ts": "sha256:139163766463ec9d9db69bddb0c906eecfde37da50c0b27d83aad3bf67cf5865",
+    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
+  }
+}

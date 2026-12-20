@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      api_rate_limits: {
+        Row: {
+          hits: number
+          key: string
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          hits?: number
+          key: string
+          window_start: string
+        }
+        Update: {
+          hits?: number
+          key?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
       mission_orders: {
         Row: {
           amount: number
@@ -579,6 +598,10 @@ export type Database = {
       }
     }
     Functions: {
+      api_rate_hit: {
+        Args: { _key: string; _max: number; _window_seconds: number }
+        Returns: boolean
+      }
       claim_direction_admin: {
         Args: Record<PropertyKey, never>
         Returns: boolean

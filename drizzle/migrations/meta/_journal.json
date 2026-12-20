@@ -64,6 +64,13 @@
       "when": 1794470653290,
       "tag": "0008_portal_workflow_integrity",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797794252244,
+      "tag": "0009_mobile_quote_rate_limit",
+      "breakpoints": true
     }
   ]
 }

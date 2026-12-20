@@ -31,3 +31,4 @@
 - Derive portal overview priorities and charts only from caller-authorized persisted records; keep overview presentation separate from record editing to preserve existing workflows.
 - Convert approved quotes idempotently into existing contract/service records; validate parent kinds and tenant ownership in database triggers, and link approved reports to client-visible services without exposing partner missions.
 - Keep tactical instructions and team identities on private mission records, never client-readable service records; clear protected query caches on identity transitions.
+- The phone app under `expo/` reads and writes data only through zod-declared operations in `src/routes/api/public/` and its generated client, because installed builds keep depending on that contract.

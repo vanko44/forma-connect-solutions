@@ -32,6 +32,8 @@ import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authe
 import { Route as AuthenticatedClientDashboardRouteImport } from './routes/_authenticated/client.dashboard'
 import { Route as AuthenticatedProviderDashboardRouteImport } from './routes/_authenticated/provider.dashboard'
 import { Route as AuthenticatedStaffDashboardRouteImport } from './routes/_authenticated/staff.dashboard'
+import { Route as ApiPublicQuoteRequestsRouteImport } from './routes/api/public/quote-requests'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -151,6 +153,16 @@ const AuthenticatedStaffDashboardRoute =
     path: '/staff/dashboard',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicQuoteRequestsRoute = ApiPublicQuoteRequestsRouteImport.update({
+  id: '/api/public/quote-requests',
+  path: '/api/public/quote-requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -175,6 +187,8 @@ export interface FileRoutesByFullPath {
   '/client/dashboard': typeof AuthenticatedClientDashboardRoute
   '/provider/dashboard': typeof AuthenticatedProviderDashboardRoute
   '/staff/dashboard': typeof AuthenticatedStaffDashboardRoute
+  '/api/public/quote-requests': typeof ApiPublicQuoteRequestsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -199,6 +213,8 @@ export interface FileRoutesByTo {
   '/client/dashboard': typeof AuthenticatedClientDashboardRoute
   '/provider/dashboard': typeof AuthenticatedProviderDashboardRoute
   '/staff/dashboard': typeof AuthenticatedStaffDashboardRoute
+  '/api/public/quote-requests': typeof ApiPublicQuoteRequestsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -225,6 +241,8 @@ export interface FileRoutesById {
   '/_authenticated/client/dashboard': typeof AuthenticatedClientDashboardRoute
   '/_authenticated/provider/dashboard': typeof AuthenticatedProviderDashboardRoute
   '/_authenticated/staff/dashboard': typeof AuthenticatedStaffDashboardRoute
+  '/api/public/quote-requests': typeof ApiPublicQuoteRequestsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -251,6 +269,8 @@ export interface FileRouteTypes {
     | '/client/dashboard'
     | '/provider/dashboard'
     | '/staff/dashboard'
+    | '/api/public/quote-requests'
+    | '/api/public/version'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -275,6 +295,8 @@ export interface FileRouteTypes {
     | '/client/dashboard'
     | '/provider/dashboard'
     | '/staff/dashboard'
+    | '/api/public/quote-requests'
+    | '/api/public/version'
   id:
     | '__root__'
     | '/'
@@ -300,6 +322,8 @@ export interface FileRouteTypes {
     | '/_authenticated/client/dashboard'
     | '/_authenticated/provider/dashboard'
     | '/_authenticated/staff/dashboard'
+    | '/api/public/quote-requests'
+    | '/api/public/version'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -321,6 +345,8 @@ export interface RootRouteChildren {
   RejoindreRoute: typeof RejoindreRoute
   SecuriteRoute: typeof SecuriteRoute
   SolutionsRoute: typeof SolutionsRoute
+  ApiPublicQuoteRequestsRoute: typeof ApiPublicQuoteRequestsRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -486,6 +512,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStaffDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/quote-requests': {
+      id: '/api/public/quote-requests'
+      path: '/api/public/quote-requests'
+      fullPath: '/api/public/quote-requests'
+      preLoaderRoute: typeof ApiPublicQuoteRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -527,6 +567,8 @@ const rootRouteChildren: RootRouteChildren = {
   RejoindreRoute: RejoindreRoute,
   SecuriteRoute: SecuriteRoute,
   SolutionsRoute: SolutionsRoute,
+  ApiPublicQuoteRequestsRoute: ApiPublicQuoteRequestsRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

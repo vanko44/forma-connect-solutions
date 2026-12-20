@@ -1,5 +1,10 @@
 # Roadmap
 
+- [x] Application Android et iPhone (dossier expo) : identité FORMA, écran Services avec les six pôles et photos de terrain, détail d’un pôle, formulaire de devis avec brouillon conservé, Contact et Confidentialité ; vérifié dans l’aperçu mobile.
+- [ ] Application : enregistrer les devis dans l’espace Direction, connexion avec les comptes du site et espaces privés Client / Prestataire / Direction. L’opération d’envoi de devis est écrite mais répond en erreur tant que la liaison sécurisée des comptes n’est pas installée ; elle s’installe au prochain passage (script supabase-auth-expo, qui attend expo/integrations/supabase/client.ts).
+- [ ] Application : langues anglais, portugais et swahili (français seul pour l’instant).
+- [ ] Application : publication App Store et Google Play — nécessite les comptes développeur Apple et Google du propriétaire, une page publique de confidentialité et une fiche de présentation.
+
 - [x] Audit Direction authorization and role destinations; harden tenant-parent validation, mission assignments, identity cache clearing and client-safe service fields.
 - [x] Connect approved quotes idempotently to existing contract/service records, preserve published offer access, link validated reports to client services and synchronize mission/service status.
 - [ ] Verify the full workflow and cross-client/document isolation with actual non-Direction accounts: only two Direction accounts exist, no client or provider account is available.
@@ -55,3 +60,4 @@
 - [x] Repositionner l’icône WhatsApp plus bas sans chevaucher la navigation mobile.
 - [x] Ajouter la main courante sécurité dans FORMA Admin : prises de poste jour/nuit, consignes par site, incidents et rondes.
 - [x] Remplacer la photo du caméraman sur l’accueil par la nouvelle photo fournie.
+
