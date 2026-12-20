@@ -18,12 +18,35 @@ const shade = ["rgba(12,11,10,0)", "rgba(12,11,10,0.2)", "rgba(12,11,10,0.88)"] 
 
 /** A pole as the site shows it: its photograph, with the name set on it. */
 function PoleCard({ pole, width, height, wide }: { pole: Pole; width: number; height: number; wide?: boolean }) {
+  const colors = useThemeColors();
+  if (!pole.photo) {
+    return (
+      <Link href={{ pathname: "/pole/[id]", params: { id: pole.id } }} asChild>
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={`${pole.name}. ${pole.short}`}
+          className="justify-between border border-border bg-card p-inset active:opacity-80"
+          style={{ width, height, borderRadius: radius.card }}
+        >
+          <SymbolView {...symbolProps(pole.sf, { android: pole.md })} size={30} tintColor={colors.accent} />
+          <View className="gap-inline">
+            <Text className="font-display text-[17px]" style={{ lineHeight: 22 }}>
+              {pole.name}
+            </Text>
+            <Text className="text-[15px] text-muted-foreground" style={{ lineHeight: 20 }}>
+              {pole.short}
+            </Text>
+          </View>
+        </Pressable>
+      </Link>
+    );
+  }
   return (
     <Link href={{ pathname: "/pole/[id]", params: { id: pole.id } }} asChild>
       <Pressable
         accessibilityRole="link"
         accessibilityLabel={`${pole.name}. ${pole.short}`}
-        className="overflow-hidden bg-primary active:opacity-90"
+        className="overflow-hidden bg-black active:opacity-90"
         style={{ width, height, borderRadius: radius.card }}
       >
         <Image source={pole.photo} style={fill} contentFit="cover" transition={200} accessibilityLabel="" />

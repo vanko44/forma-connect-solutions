@@ -26,11 +26,12 @@ export type Pole = {
   quote: QuotePole;
   description: string;
   services: string[];
-  photo: number;
+  /** A real FORMA photograph; a pole without one shows its symbol instead of a stand-in picture. */
+  photo?: number;
   /** What the photo shows, for VoiceOver. */
-  alt: string;
+  alt?: string;
   /** Width over height of the photo, so it shows uncropped. */
-  ratio: number;
+  ratio?: number;
 };
 
 export const poles: Pole[] = [
@@ -108,9 +109,6 @@ export const poles: Pole[] = [
       "Promotion de marques",
       "Accompagnement de la visibilité des entreprises",
     ],
-    photo: require("../assets/photos/forma-media.jpg"),
-    ratio: 1200 / 900,
-    alt: "Opérateur vidéo lors d’une conférence",
   },
   {
     id: "training",

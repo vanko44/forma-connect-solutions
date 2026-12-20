@@ -6,7 +6,8 @@ import Constants from "expo-constants";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
-import { useLayoutEffect } from "react";
+import { restoreAppearance } from "@/lib/appearance";
+import { useEffect, useLayoutEffect } from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
@@ -67,6 +68,11 @@ export default function RootLayout() {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
     if (Platform.OS !== "web") return;
     colorScheme.set(userInterfaceStyle === "automatic" ? "system" : userInterfaceStyle);
+  }, []);
+
+  useEffect(() => {
+    // After the seed above, so a saved white or black page wins over the phone's setting.
+    void restoreAppearance();
   }, []);
 
   useLayoutEffect(() => {

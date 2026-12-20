@@ -7,9 +7,11 @@ import { Pressable, ScrollView, View } from "react-native";
 import { useTabScreenPadding } from "@/components/screen";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
+import { setAppearance, useAppearance, type Appearance } from "@/lib/appearance";
 import { FORMA_SITE, poles } from "@/lib/forma";
 import { readable } from "@/lib/layout";
 import { symbolProps } from "@/lib/symbols";
+import { cn } from "@/lib/utils";
 import { hairline, space, useThemeColors } from "@/lib/theme";
 
 type Row = { label: string; sf: SFSymbol; md?: AndroidSymbol } & ({ href: Href } | { site: string });
@@ -49,6 +51,43 @@ const groups: { title?: string; rows: Row[] }[] = [
     ],
   },
 ];
+
+const appearances: { value: Appearance; label: string }[] = [
+  { value: "light", label: "Blanc" },
+  { value: "dark", label: "Noir" },
+  { value: "system", label: "Automatique" },
+];
+
+function AppearancePicker() {
+  const appearance = useAppearance();
+  return (
+    <View>
+      <Text className="px-margin pb-stack pt-group text-[13px] font-semibold text-muted-foreground" style={{ letterSpacing: 0.6 }}>
+        FOND DE L’APPLICATION
+      </Text>
+      <View accessibilityRole="radiogroup" className="mx-margin flex-row gap-inline rounded-control bg-secondary p-[4px]">
+        {appearances.map(({ value, label }) => {
+          const selected = appearance === value;
+          return (
+            <Pressable
+              key={value}
+              accessibilityRole="radio"
+              accessibilityState={{ selected }}
+              onPress={() => setAppearance(value)}
+              className={cn(
+                "min-h-[44px] flex-1 items-center justify-center rounded-control px-[6px] active:opacity-70",
+                selected && "bg-primary",
+              )}
+            >
+              <Text className={cn("text-[15px] font-semibold", selected ? "text-primary-foreground" : "text-foreground")}>{label}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      <Text className="px-margin pt-stack text-[13px] text-muted-foreground">Automatique suit le réglage de votre téléphone.</Text>
+    </View>
+  );
+}
 
 export default function MenuScreen() {
   const pad = useTabScreenPadding();
@@ -106,6 +145,7 @@ export default function MenuScreen() {
           })}
         </View>
       ))}
+      <AppearancePicker />
     </ScrollView>
   );
 }
