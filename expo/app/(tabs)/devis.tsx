@@ -125,7 +125,7 @@ export default function QuoteScreen() {
   };
 
   const title = (
-    <Text className="text-[34px] font-bold" style={{ lineHeight: 41, letterSpacing: -0.5 }}>
+    <Text className="font-display text-[34px]" style={{ lineHeight: 41, letterSpacing: -0.5 }}>
       Devis
     </Text>
   );
@@ -140,7 +140,7 @@ export default function QuoteScreen() {
         {title}
         <View className="items-start gap-item pt-pause">
           <SymbolView {...symbolProps("checkmark.circle.fill", { android: "check_circle" })} size={56} tintColor={colors.accent} />
-          <Text className="text-[28px] font-bold" style={{ lineHeight: 34 }}>
+          <Text className="font-display text-[28px]" style={{ lineHeight: 34 }}>
             Demande enregistrée
           </Text>
           <Text className="text-[17px] text-muted-foreground" style={{ lineHeight: 24 }}>

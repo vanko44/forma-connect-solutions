@@ -60,4 +60,5 @@
 - [x] Repositionner l’icône WhatsApp plus bas sans chevaucher la navigation mobile.
 - [x] Ajouter la main courante sécurité dans FORMA Admin : prises de poste jour/nuit, consignes par site, incidents et rondes.
 - [x] Remplacer la photo du caméraman sur l’accueil par la nouvelle photo fournie.
-
+- [x] Application mobile : accueil photo fidèle au site, six pôles en images, onglet Menu repris du site, page À propos.
+- [ ] Application mobile : connexion et espaces privés dans l’application (le Menu ouvre pour l’instant le site).

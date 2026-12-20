@@ -1,6 +1,7 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
+import { Manrope_700Bold, useFonts } from "@expo-google-fonts/manrope";
 import Constants from "expo-constants";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -59,6 +60,8 @@ export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
   const colors = useThemeColors();
+  // Headings fall back to the system face until the file is read; nothing waits on it.
+  useFonts({ Manrope_700Bold });
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -103,6 +106,7 @@ export default function RootLayout() {
                     >
                       <Stack.Screen name="(tabs)" />
                       <Stack.Screen name="pole/[id]" options={{ headerShown: true, title: "" }} />
+                      <Stack.Screen name="a-propos" options={{ headerShown: true, title: "À propos" }} />
                       <Stack.Screen name="confidentialite" options={{ headerShown: true, title: "Confidentialité" }} />
                     </Stack>
                   </ExpandHost>

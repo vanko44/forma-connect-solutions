@@ -27,6 +27,8 @@ export const palette = {
     accent: "#7a5f41",
     // Fill of the main action: dark enough for a white label in both appearances.
     action: "#6b5338",
+    // Words and symbols set on a photograph, the same in both appearances.
+    heroInk: "#f1ede4",
     destructive: "#b3261e",
     destructiveForeground: "#ffffff",
     border: "#e4e1dc",
@@ -45,6 +47,8 @@ export const palette = {
     mutedForeground: "#a39d93",
     accent: "#c9b08d",
     action: "#6b5338",
+    // Words and symbols set on a photograph, the same in both appearances.
+    heroInk: "#f1ede4",
     destructive: "#ff6b5e",
     destructiveForeground: "#14120f",
     border: "#2c2926",

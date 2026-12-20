@@ -35,16 +35,12 @@ export default function PoleScreen() {
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={[readable, { paddingHorizontal: space.margin, paddingTop: space.inset, paddingBottom: space.group }]}
       >
-        {pole.photo && pole.ratio ? (
-          <Image
-            source={pole.photo}
-            style={{ width: "100%", aspectRatio: pole.ratio, borderRadius: radius.card }}
-            contentFit="cover"
-            accessibilityLabel={pole.name}
-          />
-        ) : (
-          <SymbolView {...symbolProps(pole.sf, { android: pole.md })} size={44} tintColor={colors.accent} />
-        )}
+        <Image
+          source={pole.photo}
+          style={{ width: "100%", aspectRatio: Math.max(pole.ratio, 1.5), borderRadius: radius.card }}
+          contentFit="cover"
+          accessibilityLabel={pole.alt}
+        />
         <Text className="pt-margin text-[17px]" style={{ lineHeight: 24 }}>
           {pole.description}
         </Text>

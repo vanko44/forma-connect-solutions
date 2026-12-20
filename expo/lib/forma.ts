@@ -11,6 +11,8 @@ export const FORMA_ADDRESS = "144, av. Ngandu, Q/Mpasa I, C/Nsele, Kinshasa, RDC
 export const mailtoLink = (subject: string, body: string) =>
   `mailto:${FORMA_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 export const whatsappLink = (text: string) => `${FORMA_WHATSAPP}?text=${encodeURIComponent(text)}`;
+export const FORMA_SITE = "https://forma-connect-solutions.lovable.app";
+export const FORMA_RCCM = "CD/KNM/RCCM/25-A-10490";
 export const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(FORMA_ADDRESS)}`;
 
 export { quotePoles, type QuotePole };
@@ -24,9 +26,11 @@ export type Pole = {
   quote: QuotePole;
   description: string;
   services: string[];
-  photo?: number;
+  photo: number;
+  /** What the photo shows, for VoiceOver. */
+  alt: string;
   /** Width over height of the photo, so it shows uncropped. */
-  ratio?: number;
+  ratio: number;
 };
 
 export const poles: Pole[] = [
@@ -49,6 +53,7 @@ export const poles: Pole[] = [
     ],
     photo: require("../assets/photos/forma-vehicule-patrouille.jpg"),
     ratio: 1080 / 444,
+    alt: "Véhicule de patrouille FORMA",
   },
   {
     id: "events",
@@ -67,6 +72,7 @@ export const poles: Pole[] = [
     ],
     photo: require("../assets/photos/forma-event-mariage.jpeg"),
     ratio: 735 / 490,
+    alt: "Échange d’alliances lors d’une cérémonie de mariage",
   },
   {
     id: "media",
@@ -85,6 +91,7 @@ export const poles: Pole[] = [
     ],
     photo: require("../assets/photos/forma-cameraman-conference.jpg"),
     ratio: 1671 / 941,
+    alt: "Couverture vidéo d’un événement institutionnel",
   },
   {
     id: "advertising",
@@ -101,6 +108,9 @@ export const poles: Pole[] = [
       "Promotion de marques",
       "Accompagnement de la visibilité des entreprises",
     ],
+    photo: require("../assets/photos/forma-media.jpg"),
+    ratio: 1200 / 900,
+    alt: "Opérateur vidéo lors d’une conférence",
   },
   {
     id: "training",
@@ -118,6 +128,7 @@ export const poles: Pole[] = [
     ],
     photo: require("../assets/photos/forma-training-equipe.jpeg"),
     ratio: 626 / 417,
+    alt: "Jeunes professionnels en formation",
   },
   {
     id: "facility",
@@ -134,12 +145,8 @@ export const poles: Pole[] = [
       "Gestion et suivi des services généraux",
       "Solutions multiservices pour les entreprises",
     ],
+    photo: require("../assets/photos/forma-videosurveillance.jpg"),
+    ratio: 1200 / 800,
+    alt: "Équipement de surveillance installé dans un bâtiment",
   },
-];
-
-export const fieldPhotos: { key: string; source: number; caption: string }[] = [
-  { key: "cyno", source: require("../assets/photos/forma-equipe-cynophile.jpg"), caption: "Équipe cynophile" },
-  { key: "video", source: require("../assets/photos/forma-videosurveillance.jpg"), caption: "Vidéosurveillance" },
-  { key: "patrol", source: require("../assets/photos/forma-vehicule-patrouille.jpg"), caption: "Véhicule de patrouille" },
-  { key: "media", source: require("../assets/photos/forma-media.jpg"), caption: "Couverture média" },
 ];

@@ -31,7 +31,7 @@ export default function ContactScreen() {
       contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={[readable, { paddingTop: pad.top + space.inset, paddingBottom: pad.bottom }]}
     >
-      <Text className="px-margin text-[34px] font-bold" style={{ lineHeight: 41, letterSpacing: -0.5 }}>
+      <Text className="px-margin font-display text-[34px]" style={{ lineHeight: 41, letterSpacing: -0.5 }}>
         Contact
       </Text>
       <Text className="px-margin pb-margin pt-stack text-[17px] text-muted-foreground" style={{ lineHeight: 24 }}>
