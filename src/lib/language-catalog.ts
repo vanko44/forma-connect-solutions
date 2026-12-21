@@ -3939,5 +3939,10 @@ export const completeTranslations: Record<string, readonly [string, string, stri
     "FORMA expertise",
     "Competência FORMA",
     "Utaalamu wa FORMA"
+  ],
+  "Panneau d’affichage grand format en ville": [
+    "Large-format billboard in the city",
+    "Painel publicitário de grande formato na cidade",
+    "Bango kubwa la matangazo mjini"
   ]
 };

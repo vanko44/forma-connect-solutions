@@ -109,6 +109,9 @@ export const poles: Pole[] = [
       "Promotion de marques",
       "Accompagnement de la visibilité des entreprises",
     ],
+    photo: require("../assets/photos/forma-advertising-panneau.jpg"),
+    ratio: 1200 / 1140,
+    alt: "Panneau d’affichage grand format en ville",
   },
   {
     id: "training",

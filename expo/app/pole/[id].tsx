@@ -38,7 +38,7 @@ export default function PoleScreen() {
         {pole.photo ? (
           <Image
             source={pole.photo}
-            style={{ width: "100%", aspectRatio: Math.max(pole.ratio ?? 1.5, 1.5), borderRadius: radius.card }}
+            style={{ width: "100%", aspectRatio: Math.max(pole.ratio ?? 1.5, 1.05), borderRadius: radius.card }}
             contentFit="cover"
             accessibilityLabel={pole.alt ?? ""}
           />

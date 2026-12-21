@@ -84,6 +84,14 @@ function MediaPublicite() {
                 text="Personal branding, publicité produit, publicité entreprise, création visuelle et campagnes digitales."
               />
             </div>
+            <img
+              src="/images/forma-advertising-panneau.jpg"
+              alt={tr("Panneau d’affichage grand format en ville")}
+              width={1800}
+              height={1710}
+              loading="lazy"
+              className="mt-8 aspect-[20/19] w-full object-cover"
+            />
           </div>
           <div>
             <div className="flex flex-wrap gap-2">

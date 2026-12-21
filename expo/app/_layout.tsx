@@ -61,8 +61,10 @@ export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
   const colors = useThemeColors();
-  // Headings fall back to the system face until the file is read; nothing waits on it.
-  useFonts({ Manrope_700Bold });
+  // Android keeps the line breaks it measured with the system face and clips the last word of a heading once the
+  // file is read, so it waits for the font. iOS and web measure again and show the system face meanwhile.
+  const [fontsLoaded, fontError] = useFonts({ Manrope_700Bold });
+  const fontsReady = Platform.OS !== "android" || fontsLoaded || fontError !== null;
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -82,7 +84,7 @@ export default function RootLayout() {
   }, [scheme]);
 
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
-  if (!entranceReady) return null;
+  if (!entranceReady || !fontsReady) return null;
 
   return (
     // Native gesture components need this root, and Expo Router does not provide it.
